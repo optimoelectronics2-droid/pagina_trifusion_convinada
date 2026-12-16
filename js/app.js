@@ -36,11 +36,13 @@
       const currentY = window.scrollY;
       const movingDown = currentY > lastScrollY + 3;
       const movingUp = currentY < lastScrollY - 3;
-      const mobile = window.matchMedia('(max-width: 720px)').matches;
-      if (catalogToolbar && mobile && currentY > 180 && movingDown && !catalogToolbar.contains(document.activeElement)) {
+      const dockTop = window.matchMedia('(max-width: 720px)').matches ? 68 : 82;
+      const alreadyHidden = catalogToolbar?.classList.contains('is-hidden');
+      const toolbarDocked = catalogToolbar && (alreadyHidden || catalogToolbar.getBoundingClientRect().top <= dockTop + 2);
+      if (catalogToolbar && currentY > 180 && toolbarDocked && movingDown && !catalogToolbar.contains(document.activeElement)) {
         catalogToolbar.classList.add('is-hidden');
         catalogToolbar.inert = true;
-      } else if (currentY < 100 || movingUp || !mobile) revealToolbar();
+      } else if (currentY < 100 || movingUp || !toolbarDocked) revealToolbar();
       lastScrollY = currentY;
       scrollScheduled = false;
     });
