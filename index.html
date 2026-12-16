@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071421">
+  <meta name="description" content="Catálogo de tecnología de Trifusion Technologies. Equipos, accesorios, redes, energía y oficina.">
+  <title>Catálogo | Trifusion Technologies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="season-glow" aria-hidden="true"></div>
+  <div class="topline"><span class="live-dot"></span><span>TRIFUSION TECHNOLOGIES · SANTO DOMINGO ESTE</span></div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Trifusion Technologies, inicio">
+      <img id="brand-logo" src="assets/logo.jpg" alt="Trifusion Technologies">
+      <span><strong id="brand-name">TRIFUSION</strong><small>TECHNOLOGIES</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Principal">
+      <a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="header-cta" id="header-whatsapp" target="_blank" rel="noopener" href="#">Escríbenos <span>↗</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-mark"></span> Tecnología que conecta tus ideas</div>
+        <h1 id="hero-title">Encuentra tu<br><em>próximo</em> upgrade.</h1>
+        <p class="hero-description">Tecnología, accesorios y soluciones para trabajar, crear y disfrutar. Explora el catálogo y cotiza directo con nuestro equipo.</p>
+        <div class="hero-actions"><a href="#catalogo" class="button-primary">Explorar catálogo <span>↓</span></a><a class="hero-text-link" id="hero-whatsapp" href="#" target="_blank" rel="noopener">Asesoría por WhatsApp <span>↗</span></a></div>
+        <div class="hero-proof"><div class="proof-avatars"><i>T</i><i>+</i><i>RD</i></div><div><strong>Tu aliado tecnológico local</strong><span>Alma Rosa II · Santo Domingo Este</span></div><div class="proof-separator"></div><div><b>RD$</b><span>Precios en pesos dominicanos</span></div></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-glass"><img class="hero-store-photo" src="assets/store-banner.jpg" alt="Banner de Trifusion Technologies en su tienda"><div class="hero-glass-top"><span>TRIFUSION TECHNOLOGIES</span><span class="status-pill">SANTO DOMINGO ESTE</span></div><div class="hero-mesh"></div><div class="hero-glass-bottom"><span>TECNOLOGÍA<br><b>CON PROPÓSITO</b></span><span class="hero-arrow">↗</span></div></div>
+        <div class="float-tag float-tag-a"><span>01</span> Accesorios</div><div class="float-tag float-tag-b"><span>02</span> Redes & energía</div><div class="hero-stamp">SDE<br><b>RD</b></div><div class="season-decor" id="season-decor" aria-hidden="true"></div>
+      </div>
+      <div class="hero-footnote"><span>01 / 03</span><span>Catálogo vivo</span><span class="footline"></span><span>Desliza para descubrir</span></div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading"><div><div class="eyebrow eyebrow-dark"><span class="eyebrow-mark"></span> EL CATÁLOGO</div><h2>Lo que buscas,<br><em>conectado.</em></h2></div><p>Descubre equipos y accesorios seleccionados para tu hogar, oficina o negocio. ¿Tienes algo en mente? Te ayudamos a encontrarlo.</p></div>
+      <div class="catalog-toolbar">
+        <div class="discovery-top"><div class="search-area"><label class="search-field"><span>⌕</span><input id="search" type="search" placeholder="Busca producto, marca, modelo o categoría…" aria-label="Buscar producto o categoría" autocomplete="off"><button id="clear-search" type="button" aria-label="Limpiar búsqueda">×</button></label><div id="search-suggestions" class="search-suggestions" hidden></div></div><button class="advanced-toggle" id="advanced-toggle" aria-expanded="false">Filtros avanzados <span>+</span></button></div>
+        <div class="category-selects"><label>Familia principal<select id="main-category" aria-label="Familia principal"></select></label><label>Subcategoría<select id="subcategory-select" aria-label="Subcategoría"><option value="Todas">Todas las subcategorías</option></select></label><label>Ordenar<select id="sort" aria-label="Ordenar productos"><option value="featured">Recomendados</option><option value="price-asc">Precio: menor primero</option><option value="price-desc">Precio: mayor primero</option><option value="name">Nombre A–Z</option></select></label><label>Ver<select id="page-size" aria-label="Productos por página"><option value="24" selected>24 por página</option><option value="48">48 por página</option><option value="12">12 por página</option></select></label></div>
+        <div class="advanced-filters" id="advanced-filters" hidden><label>Marca o modelo<input id="brand-filter" type="search" placeholder="Ej. Epson, Forza, Logitech"></label><label>Precio mínimo (RD$)<input id="price-min" type="number" min="0" step="100" placeholder="Sin mínimo"></label><label>Precio máximo (RD$)<input id="price-max" type="number" min="0" step="100" placeholder="Sin máximo"></label><button id="clear-filters" type="button">Limpiar filtros</button></div>
+      </div>
+      <div class="catalog-meta"><span id="result-count">0 productos</span><span>Explora y encuentra tu próximo equipo</span></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><span>⌕</span><h3>No encontramos ese producto</h3><p>Prueba otra búsqueda o escríbenos y te ayudamos.</p></div>
+      <div class="pagination" id="pagination" aria-label="Páginas del catálogo"></div>
+      <p class="price-note" id="price-note"></p>
+    </section>
+
+    <section class="value-band" id="nosotros"><div class="value-mark">T+</div><div><span class="eyebrow">TRIFUSION TECHNOLOGIES</span><h2>Soluciones reales.<br><em>Conexiones duraderas.</em></h2></div><p>Desde Santo Domingo Este, acompañamos a personas y negocios con tecnología, orientación y servicio cercano.</p><a id="value-contact" href="#" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">↗</a></section>
+    <section class="contact-section" id="contacto"><div><div class="eyebrow"><span class="eyebrow-mark"></span> ESTAMOS CERCA</div><h2>Hablemos de<br><em>lo que necesitas.</em></h2><img class="storefront-thumb" src="assets/storefront.jpg" alt="Local de Trifusion Technologies en Santo Domingo Este" loading="lazy"></div><div class="contact-card"><div><span>VISÍTANOS</span><p id="store-address"></p><a id="location-link" href="#" target="_blank" rel="noopener">Cómo llegar <b>↗</b></a></div><div><span>ESCRÍBENOS</span><p id="store-phone"></p><a id="contact-whatsapp" href="#" target="_blank" rel="noopener">Abrir WhatsApp <b>↗</b></a></div><div><span>SÍGUENOS</span><p>@trifusiontechnologies</p><a id="instagram-link" href="#" target="_blank" rel="noopener">Instagram <b>↗</b></a></div></div></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#inicio"><img src="assets/logo.jpg" alt=""><span><strong>TRIFUSION</strong><small>TECHNOLOGIES</small></span></a><span>© <span id="year"></span> Trifusion Technologies · Santo Domingo Este, RD</span><a href="#inicio">Volver arriba ↑</a></footer>
+  <div class="modal" id="product-modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" aria-label="Cerrar" data-close>×</button><div class="modal-image"><img id="modal-image" alt=""></div><div class="modal-content"><span class="modal-category" id="modal-category"></span><h2 id="modal-title"></h2><dl class="product-meta-grid"><div><dt>Marca</dt><dd id="modal-brand">—</dd></div><div><dt>Modelo</dt><dd id="modal-model">—</dd></div><div><dt>Cobertura</dt><dd id="modal-warranty">Cubre fallas de funcionamiento; no cubre daños físicos.</dd></div></dl><section class="product-description-panel" aria-labelledby="description-heading"><h3 id="description-heading">Descripción del producto</h3><p id="modal-description"></p><ul id="modal-highlights" class="product-highlights"></ul></section><div class="community-rating"><strong id="modal-rating-value">— / 5</strong><small id="modal-rating-count">Todavía sin opiniones</small></div><strong class="modal-price" id="modal-price"></strong><a class="button-primary" id="modal-quote" href="#" target="_blank" rel="noopener">Consultar por WhatsApp <span>↗</span></a><small>Precio y disponibilidad se confirman al cotizar.</small><form class="review-form" id="review-form"><h3>¿Ya lo probaste?</h3><label>Tu nombre <small>(opcional)</small><input name="name" maxlength="50" placeholder="Nombre o iniciales"></label><label>Tu calificación<select name="rating" required><option value="5">5 / 5 · Excelente</option><option value="4">4 / 5 · Muy bueno</option><option value="3">3 / 5 · Bueno</option><option value="2">2 / 5 · Regular</option><option value="1">1 / 5 · Necesita mejorar</option></select></label><label>Cuéntanos brevemente<textarea name="comment" maxlength="400" rows="2" placeholder="Tu opinión ayuda a otras personas"></textarea></label><input class="honeypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="review-submit">Enviar calificación <span>↗</span></button><small id="review-status">Las calificaciones ayudan a otros clientes.</small></form></div></section></div>
+</body>
+</html>
