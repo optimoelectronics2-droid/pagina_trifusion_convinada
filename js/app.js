@@ -106,16 +106,11 @@
   function lastWeekdayOfMonth(year, month, day) { const dt=new Date(year,month+1,0); return dt.getDate()-((dt.getDay()-day+7)%7); }
   function applySeason(settings) {
     const root=document.documentElement;
-    const art=$('season-decor');
-    if (cleanKey(settings['Temporada automática']) === 'no') { root.dataset.season='normal'; if(art){art.innerHTML='';art.dataset.season='normal';} return; }
-    const [name, c1, c2, label] = seasonFor(); root.dataset.season = name;
+    if (cleanKey(settings['Temporada automática']) === 'no') { root.dataset.season='normal'; return; }
+    const [name, c1, c2] = seasonFor(); root.dataset.season = name;
     root.style.setProperty('--brand', c1); root.style.setProperty('--blue', c2); root.style.setProperty('--green', c2);
     root.style.setProperty('--season', c1); root.style.setProperty('--season-2', c2);
     root.style.setProperty('--season-wash', `${c1}22`);
-    if(art&&art.dataset.season!==name){art.dataset.season=name;art.innerHTML=seasonArtwork(name);}
-  }
-  function seasonArtwork(name){
-    return '';
   }
   function setBrand(settings) {
     const name = settings['Nombre comercial'] || 'Trifusion Technologies'; const bits = name.toUpperCase().split(' ');
@@ -252,7 +247,7 @@
     const categoryHits=state.categories.filter(c=>c.enabled&&cleanKey(`${c.name} ${c.major}`).includes(q)).slice(0,3);
     const terms=q.split(/\s+/).filter(Boolean);const productHits=state.products.filter(p=>p.active&&terms.every(term=>cleanKey(`${p.name} ${p.brand} ${p.model} ${p.category} ${p.description} ${p.sku}`).includes(term))).slice(0,5);
     if(!categoryHits.length&&!productHits.length){box.hidden=true;return;}
-    box.innerHTML=[...categoryHits.map(c=>`<button type="button" class="suggestion-row" data-sub="${escapeHtml(c.name)}"><span class="suggestion-symbol">▦</span><span><b>${escapeHtml(c.name)}</b><small>Subcategoría · ${escapeHtml(c.major)}</small></span><span>↗</span></button>`),...productHits.map(p=>`<button type="button" class="suggestion-row" data-product="${escapeHtml(p.id)}"><span class="suggestion-thumb">${p.image?`<img src="${escapeHtml(p.image)}" alt="">`:'✳'}</span><span><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.category)} · ${displayPrice(p.price)}</small></span><span>↗</span></button>`)].join('');box.hidden=false;
+    box.innerHTML=[...categoryHits.map(c=>`<button type="button" class="suggestion-row" data-sub="${escapeHtml(c.name)}"><span class="suggestion-symbol">▦</span><span><b>${escapeHtml(c.name)}</b><small>Subcategoría · ${escapeHtml(c.major)}</small></span><span>↗</span></button>`),...productHits.map(p=>`<button type="button" class="suggestion-row" data-product="${escapeHtml(p.id)}"><span class="suggestion-thumb">${p.image?`<img src="${escapeHtml(p.image)}" alt="">`:'·'}</span><span><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.category)} · ${displayPrice(p.price)}</small></span><span>↗</span></button>`)].join('');box.hidden=false;
     box.querySelectorAll('[data-sub]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();state.category=b.dataset.sub;state.mainCategory=state.categories.find(c=>c.name===state.category)?.major||'Todas';state.query='';$('search').value='';box.hidden=true;state.page=1;renderCategories();renderProducts();}));
     box.querySelectorAll('[data-product]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const p=state.products.find(x=>String(x.id)===b.dataset.product);box.hidden=true;openProduct(p);}));
   }
