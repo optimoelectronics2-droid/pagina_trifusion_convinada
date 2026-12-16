@@ -5,9 +5,6 @@
   const state = { products: [], categories: [], settings: {}, reviews: [], category: 'Todas', mainCategory: 'Todas', query: '', brand: '', minPrice: '', maxPrice: '', sort: 'featured', page: 1, sheetMode: false, currentProduct: null };
   const $ = (id) => document.getElementById(id);
   const cleanKey = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  const catalogToolbar = document.querySelector('.catalog-toolbar');
-  let lastScrollY = window.scrollY;
-  let scrollScheduled = false;
   const motionObserver = 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ? new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('motion-visible'); motionObserver.unobserve(entry.target); }
@@ -23,31 +20,6 @@
     });
   }
 
-  function revealToolbar() {
-    if (!catalogToolbar) return;
-    catalogToolbar.classList.remove('is-hidden');
-    catalogToolbar.inert = false;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (scrollScheduled) return;
-    scrollScheduled = true;
-    requestAnimationFrame(() => {
-      const currentY = window.scrollY;
-      const movingDown = currentY > lastScrollY + 3;
-      const movingUp = currentY < lastScrollY - 3;
-      const dockTop = window.matchMedia('(max-width: 720px)').matches ? 68 : 82;
-      const alreadyHidden = catalogToolbar?.classList.contains('is-hidden');
-      const toolbarDocked = catalogToolbar && (alreadyHidden || catalogToolbar.getBoundingClientRect().top <= dockTop + 2);
-      if (catalogToolbar && currentY > 180 && toolbarDocked && movingDown && !catalogToolbar.contains(document.activeElement)) {
-        catalogToolbar.classList.add('is-hidden');
-        catalogToolbar.inert = true;
-      } else if (currentY < 100 || movingUp || !toolbarDocked) revealToolbar();
-      lastScrollY = currentY;
-      scrollScheduled = false;
-    });
-  }, { passive: true });
-  catalogToolbar?.addEventListener('focusin', revealToolbar);
   document.querySelectorAll('.section-heading, .value-band, .contact-section > div').forEach(item => item.classList.add('motion-reveal'));
   observeMotion();
 
