@@ -124,6 +124,11 @@ html[data-season="normal"] .hero:after{content:none}
 .product-meta-grid .coverage-card dd small{padding-left:12px;border-left:1px solid #cbdcdd;color:#74848a;font-size:10px;font-weight:500;line-height:1.4}
 @media(max-width:430px){.modal-content .product-meta-grid{grid-template-columns:1fr 1fr}.product-meta-grid .coverage-card{grid-column:1/-1;align-items:flex-start;padding:12px 13px}.product-meta-grid .coverage-card dd{flex-wrap:wrap;justify-content:flex-start;gap:4px 9px}}
 
+/* Filters stay anchored only while the visitor is inside the catalog section. */
+.catalog-section .catalog-toolbar{position:sticky;top:82px;z-index:18;width:auto;margin:0 -8vw;padding:14px 8vw;background:rgba(248,250,249,.97);backdrop-filter:blur(12px);border-bottom:1px solid #e1e8e8}
+@media(max-width:1050px) and (min-width:721px){.catalog-section .catalog-toolbar{margin:0 -5vw;padding:14px 5vw}}
+@media(max-width:720px){.catalog-section .catalog-toolbar{top:68px;margin:0 -18px;padding:10px 18px}}
+
 /* Product and section entrances stay independent from the catalog controls. */
 .motion-reveal{opacity:0;transform:translateY(16px);transition:opacity .48s ease var(--motion-delay,0ms),transform .54s cubic-bezier(.2,.7,.2,1) var(--motion-delay,0ms)}
 .motion-reveal.motion-visible{opacity:1;transform:translateY(0)}
