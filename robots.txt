@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://optimoelectronics2-droid.github.io/pagina_trifusion_convinada/sitemap.xml
