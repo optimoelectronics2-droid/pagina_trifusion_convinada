@@ -4,7 +4,7 @@ Catálogo público estático para GitHub Pages. Los productos se cargan desde `d
 
 ## Publicación
 
-El flujo de GitHub Actions publica automáticamente cada cambio en la rama `main`.
+GitHub Pages publica desde la raíz de la rama `main`; los cambios que se suban a esa rama se despliegan automáticamente.
 
 ## Datos y actualización
 
