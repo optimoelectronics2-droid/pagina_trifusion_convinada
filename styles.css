@@ -124,9 +124,8 @@ html[data-season="normal"] .hero:after{content:none}
 .product-meta-grid .coverage-card dd small{padding-left:12px;border-left:1px solid #cbdcdd;color:#74848a;font-size:10px;font-weight:500;line-height:1.4}
 @media(max-width:430px){.modal-content .product-meta-grid{grid-template-columns:1fr 1fr}.product-meta-grid .coverage-card{grid-column:1/-1;align-items:flex-start;padding:12px 13px}.product-meta-grid .coverage-card dd{flex-wrap:wrap;justify-content:flex-start;gap:4px 9px}}
 
-/* The controls stay in normal document flow and fade when products enter view. */
-.catalog-section .catalog-toolbar{position:static;transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .22s ease}
-.catalog-section .catalog-toolbar.is-products-visible{opacity:0;transform:translateY(-9px);pointer-events:none}
+/* Keep the filters in normal document flow so they remain usable before the product list. */
+.catalog-section .catalog-toolbar{position:static}
 
 /* Product and section entrances stay independent from the catalog controls. */
 .motion-reveal{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .56s ease var(--motion-delay,0ms),transform .62s cubic-bezier(.2,.7,.2,1) var(--motion-delay,0ms)}

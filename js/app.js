@@ -5,10 +5,6 @@
   const state = { products: [], categories: [], settings: {}, reviews: [], dataSignature: '', reviewsSignature: '', category: 'Todas', mainCategory: 'Todas', query: '', brand: '', minPrice: '', maxPrice: '', sort: 'featured', page: 1, sheetMode: false, currentProduct: null };
   const $ = (id) => document.getElementById(id);
   const cleanKey = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  const catalogToolbar = document.querySelector('.catalog-toolbar');
-  const productGrid = $('product-grid');
-  let productsVisible = false;
-  let toolbarFramePending = false;
   const motionObserver = 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ? new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('motion-visible'); motionObserver.unobserve(entry.target); }
@@ -23,39 +19,6 @@
       else item.classList.add('motion-visible');
     });
   }
-
-  function nextProductsVisible(current, gridTop, viewportHeight) {
-    if (!current && gridTop <= viewportHeight - 12) return true;
-    if (current && gridTop >= viewportHeight + 12) return false;
-    return current;
-  }
-
-  function updateToolbarBoundary() {
-    if (!catalogToolbar || !productGrid) return;
-    if (!productGrid.querySelector('.product-card')) {
-      productsVisible = false;
-      catalogToolbar.classList.remove('is-products-visible');
-      catalogToolbar.inert = false;
-      return;
-    }
-    const gridTop = productGrid.getBoundingClientRect().top;
-    productsVisible = nextProductsVisible(productsVisible, gridTop, window.innerHeight);
-    catalogToolbar.classList.toggle('is-products-visible', productsVisible);
-    catalogToolbar.inert = productsVisible;
-  }
-
-  function scheduleToolbarBoundary() {
-    if (toolbarFramePending) return;
-    toolbarFramePending = true;
-    requestAnimationFrame(() => {
-      updateToolbarBoundary();
-      toolbarFramePending = false;
-    });
-  }
-
-  window.addEventListener('scroll', scheduleToolbarBoundary, { passive: true });
-  window.addEventListener('resize', scheduleToolbarBoundary, { passive: true });
-  updateToolbarBoundary();
 
   document.querySelectorAll('.section-heading, .value-band, .contact-section > div, .catalog-meta, .pagination, .price-note, .site-footer').forEach(item => item.classList.add('motion-reveal'));
   observeMotion();
@@ -216,7 +179,6 @@
     if(animate)observeMotion(grid);
     grid.querySelectorAll('.product-card').forEach(card=>{const open=()=>openProduct(page[Number(card.dataset.index)-start]);card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}})});
     renderPagination(pages);
-    scheduleToolbarBoundary();
   }
   function renderPagination(pages) {
     const nav=$('pagination');if(pages<=1){nav.innerHTML='';return;}
