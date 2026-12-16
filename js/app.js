@@ -5,6 +5,49 @@
   const state = { products: [], categories: [], settings: {}, reviews: [], category: 'Todas', mainCategory: 'Todas', query: '', brand: '', minPrice: '', maxPrice: '', sort: 'featured', page: 1, sheetMode: false, currentProduct: null };
   const $ = (id) => document.getElementById(id);
   const cleanKey = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const catalogToolbar = document.querySelector('.catalog-toolbar');
+  let lastScrollY = window.scrollY;
+  let scrollScheduled = false;
+  const motionObserver = 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('motion-visible'); motionObserver.unobserve(entry.target); }
+    }), { threshold: 0.08, rootMargin: '0px 0px -24px 0px' })
+    : null;
+
+  function observeMotion(scope = document) {
+    const items = scope.querySelectorAll('.motion-reveal:not(.motion-visible)');
+    items.forEach((item, index) => {
+      item.style.setProperty('--motion-delay', `${Math.min(index, 7) * 35}ms`);
+      if (motionObserver) motionObserver.observe(item);
+      else item.classList.add('motion-visible');
+    });
+  }
+
+  function revealToolbar() {
+    if (!catalogToolbar) return;
+    catalogToolbar.classList.remove('is-hidden');
+    catalogToolbar.inert = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (scrollScheduled) return;
+    scrollScheduled = true;
+    requestAnimationFrame(() => {
+      const currentY = window.scrollY;
+      const movingDown = currentY > lastScrollY + 3;
+      const movingUp = currentY < lastScrollY - 3;
+      const mobile = window.matchMedia('(max-width: 720px)').matches;
+      if (catalogToolbar && mobile && currentY > 180 && movingDown && !catalogToolbar.contains(document.activeElement)) {
+        catalogToolbar.classList.add('is-hidden');
+        catalogToolbar.inert = true;
+      } else if (currentY < 100 || movingUp || !mobile) revealToolbar();
+      lastScrollY = currentY;
+      scrollScheduled = false;
+    });
+  }, { passive: true });
+  catalogToolbar?.addEventListener('focusin', revealToolbar);
+  document.querySelectorAll('.section-heading, .value-band, .contact-section > div').forEach(item => item.classList.add('motion-reveal'));
+  observeMotion();
 
   function csvRows(text) {
     const rows = []; let row = []; let field = ''; let quoted = false;
@@ -151,12 +194,14 @@
     const all=visibleProducts();const pages=Math.max(1,Math.ceil(all.length/pageSize));state.page=Math.min(state.page,pages);
     const start=(state.page-1)*pageSize;const page=all.slice(start,start+pageSize);$('result-count').textContent=`${all.length.toLocaleString('es-DO')} ${all.length===1?'producto':'productos'} · página ${state.page} de ${pages}`;
     $('empty-state').hidden=all.length>0;
+    if(motionObserver)motionObserver.disconnect();
     $('product-grid').innerHTML=page.map((p,i)=>{
       const initial=escapeHtml((p.category||p.name).slice(0,2).toUpperCase());
       const img=p.image?`<img loading="lazy" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:'';
       const wa=`https://wa.me/${String(state.settings.WhatsApp||'18298725163').replace(/\D/g,'')}?text=${encodeURIComponent(`Hola, me interesa ${p.name}${p.price!=null?` (precio visto: ${displayPrice(p.price)})`:''}.`)}`;
-      return `<article class="product-card" data-index="${start+i}" tabindex="0" role="button" aria-label="Ver ${escapeHtml(p.name)}"><div class="product-visual"><span class="product-type">${escapeHtml(p.category||'Tecnología')}</span><span class="product-index">${String(start+i+1).padStart(2,'0')}</span>${img}<div class="no-image">${initial}</div></div><div class="product-info"><span class="product-category">${escapeHtml(p.category||'Selección')}</span><h3 class="product-name">${escapeHtml(p.name)}</h3><div class="card-rating">${ratingLine(p.id)}</div><div class="product-bottom"><span class="product-price">${displayPrice(p.price)}</span><a class="product-detail" href="${wa}" target="_blank" rel="noopener" aria-label="Consultar ${escapeHtml(p.name)}" onclick="event.stopPropagation()">↗</a></div></div></article>`;
+      return `<article class="product-card motion-reveal" data-index="${start+i}" tabindex="0" role="button" aria-label="Ver ${escapeHtml(p.name)}"><div class="product-visual"><span class="product-type">${escapeHtml(p.category||'Tecnología')}</span><span class="product-index">${String(start+i+1).padStart(2,'0')}</span>${img}<div class="no-image">${initial}</div></div><div class="product-info"><span class="product-category">${escapeHtml(p.category||'Selección')}</span><h3 class="product-name">${escapeHtml(p.name)}</h3><div class="card-rating">${ratingLine(p.id)}</div><div class="product-bottom"><span class="product-price">${displayPrice(p.price)}</span><a class="product-detail" href="${wa}" target="_blank" rel="noopener" aria-label="Consultar ${escapeHtml(p.name)}" onclick="event.stopPropagation()">↗</a></div></div></article>`;
     }).join('');
+    observeMotion();
     $('product-grid').querySelectorAll('.product-card').forEach(card=>{const open=()=>openProduct(page[Number(card.dataset.index)-start]);card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}})});
     renderPagination(pages);
   }
