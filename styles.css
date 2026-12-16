@@ -114,3 +114,12 @@ html[data-season="semana-santa"] .hero:after{content:"";position:absolute;inset:
 html[data-season="escolar"] .hero:after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#31578a,#d1ad64,#31578a);opacity:.65}
 html[data-season="madres"] .hero:after,html[data-season="padres"] .hero:after,html[data-season="amor"] .hero:after,html[data-season="ofertas"] .hero:after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--season-2),var(--season),var(--season-2));opacity:.62}
 html[data-season="normal"] .hero:after{content:none}
+
+/* Keep product coverage compact and separate from the technical specifications. */
+.modal-content .product-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.product-meta-grid .coverage-card{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 16px;background:linear-gradient(100deg,#eef7f7,#f8fbfb);border:1px solid #dce9e9;border-left:3px solid #18a9aa;border-radius:5px}
+.product-meta-grid .coverage-card dt{flex:0 0 auto;margin:0;color:#527078;font-size:9px;letter-spacing:.09em}
+.product-meta-grid .coverage-card dd{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.product-meta-grid .coverage-card dd span{color:#1b3946;font-size:11px;font-weight:700;line-height:1.4}
+.product-meta-grid .coverage-card dd small{padding-left:12px;border-left:1px solid #cbdcdd;color:#74848a;font-size:10px;font-weight:500;line-height:1.4}
+@media(max-width:430px){.modal-content .product-meta-grid{grid-template-columns:1fr 1fr}.product-meta-grid .coverage-card{grid-column:1/-1;align-items:flex-start;padding:12px 13px}.product-meta-grid .coverage-card dd{flex-wrap:wrap;justify-content:flex-start;gap:4px 9px}}
